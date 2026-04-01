@@ -3,520 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - GiftHaven | Our Story</title>
+    <title>About Us - GiftHaven Corporate Gifting</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        /* Custom Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .float-animation {
-            animation: float 3s ease-in-out infinite;
-        }
-        
-        .fade-up {
-            animation: fadeInUp 0.6s ease-out;
-        }
-        
-        /* Hover Effects */
-        .hover-scale {
-            transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.05);
-        }
-        
-        .hover-scale:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
-        }
-        
-        .stat-card {
-            transition: all 0.3s ease;
-            background: linear-gradient(135deg, #ffffff 0%, #fef9f1 100%);
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            background: linear-gradient(135deg, #fef9f1 0%, #ffffff 100%);
-        }
-        
-        /* Timeline Styles */
-        .timeline-item {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 30px;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(135deg, #f59e0b, #dc2626);
-        }
-        
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: -4px;
-            top: 0;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #f59e0b;
-            border: 2px solid white;
-        }
-        
-        /* Team Card */
-        .team-card {
-            transition: all 0.3s ease;
-        }
-        
-        .team-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        /* Back to Top Button Styles */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #f59e0b, #dc2626);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-        }
-        
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .back-to-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
-        }
-        
-        /* WhatsApp Floating Button */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            width: 55px;
-            height: 55px;
-            background: #25D366;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            z-index: 1000;
-            cursor: pointer;
-            animation: pulse 2s infinite;
-        }
-        
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-        }
-        
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-            }
-            70% {
-                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-            }
-        }
-        
-        /* Tooltip Styles */
-        .tooltip {
-            position: absolute;
-            right: 70px;
-            background: #1f2937;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        
-        .back-to-top:hover .tooltip {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-5px);
-        }
-        
-        .whatsapp-float:hover .tooltip-left {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(5px);
-        }
-        
-        .tooltip-left {
-            position: absolute;
-            left: 70px;
-            background: #1f2937;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        
-        .tooltip-left::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 50%;
-            transform: translateY(-50%);
-            border-width: 6px;
-            border-style: solid;
-            border-color: transparent #1f2937 transparent transparent;
-        }
-        
-        .tooltip::before {
-            content: '';
-            position: absolute;
-            right: -6px;
-            top: 50%;
-            transform: translateY(-50%);
-            border-width: 6px;
-            border-style: solid;
-            border-color: transparent transparent transparent #1f2937;
-        }
-        
-        /* Decorative Elements */
-        .bg-pattern {
-            background-image: radial-gradient(circle at 2px 2px, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
+        .timeline-item { position: relative; padding-left: 30px; margin-bottom: 30px; }
+        .timeline-item::before { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 100%; background: #f59e0b; }
+        .timeline-item::after { content: ''; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+        .value-card { transition: all 0.3s; }
+        .value-card:hover { transform: translateY(-5px); }
     </style>
 </head>
-<body class="bg-gradient-to-br from-gray-50 via-white to-amber-50">
-
+<body class="bg-gray-50">
     <div id="header-container"></div>
     <div id="modal-container"></div>
 
     <main>
-        <!-- Modern Hero Section with Parallax Effect -->
-        <section class="relative overflow-hidden bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600">
-            <div class="absolute inset-0 opacity-10">
-                <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
-                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-yellow-300 rounded-full filter blur-2xl"></div>
-            </div>
-            
-            <div class="relative container mx-auto px-6 py-24 md:py-32">
-                <div class="text-center max-w-3xl mx-auto fade-up">
-                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md rounded-full px-5 py-2 mb-6 border border-white/30">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-                        </span>
-                        <span class="text-sm font-medium text-white">Our Journey</span>
-                    </div>
-                    <h1 class="text-5xl md:text-6xl font-black text-white mb-4 leading-tight">
-                        Making Gifting
-                        <span class="text-yellow-200">Meaningful</span>
-                    </h1>
-                    <p class="text-white/90 text-lg md:text-xl leading-relaxed">
-                        Since 2020, we've been on a mission to transform gifting into an experience<br>
-                        that creates lasting memories and brings people closer.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Curved Bottom Edge -->
-            <div class="absolute bottom-0 left-0 right-0">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" fill="#fef9f1">
-                    <path d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
-                </svg>
+        <section class="bg-gradient-to-r from-gray-800 to-gray-900 text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-4">About GiftHaven</h1>
+                <p class="text-xl opacity-90">India's Trusted Corporate Gifting Partner Since 2020</p>
             </div>
         </section>
 
-        <!-- Who We Are Section -->
         <div class="container mx-auto px-6 py-16">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="fade-up">
-                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider bg-amber-100 px-4 py-1 rounded-full">Who We Are</span>
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-4 mb-6">More Than Just a<br>Gifting Platform</h2>
-                    <p class="text-gray-600 leading-relaxed mb-6">GiftHaven was born from a simple idea: gifting should be joyful, not stressful. We've curated the finest collection of gifts for every occasion - from birthdays and anniversaries to corporate events and festivals.</p>
-                    <p class="text-gray-600 leading-relaxed mb-6">Unlike traditional e-commerce, we focus on personalized service. When you enquire about a product, our gifting experts reach out within hours to understand your needs, offer customization, and ensure your gift creates lasting memories.</p>
-                    <div class="flex gap-4 mt-6">
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-check-circle text-amber-500"></i>
-                            <span class="text-sm text-gray-600">Trusted by 5000+ customers</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fas fa-star text-amber-500"></i>
-                            <span class="text-sm text-gray-600">4.9★ Rating</span>
-                        </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <span class="text-amber-600 font-semibold text-sm uppercase">Our Story</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">Making Corporate Gifting Meaningful</h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">GiftHaven was founded with a vision to transform corporate gifting from a transactional activity into a meaningful experience. We believe that every gift tells a story and strengthens relationships.</p>
+                    <p class="text-gray-600 leading-relaxed mb-4">Today, we partner with over 500+ businesses across India, delivering premium corporate gifts that reflect their brand values and appreciation for employees and clients alike.</p>
+                    <div class="flex gap-6 mt-6">
+                        <div><div class="text-2xl font-bold text-amber-600">500+</div><div class="text-sm text-gray-500">Corporate Clients</div></div>
+                        <div><div class="text-2xl font-bold text-amber-600">1000+</div><div class="text-sm text-gray-500">Cities Served</div></div>
+                        <div><div class="text-2xl font-bold text-amber-600">4.9★</div><div class="text-sm text-gray-500">Client Rating</div></div>
                     </div>
                 </div>
-                <div class="relative fade-up">
-                    <div class="absolute -top-5 -left-5 w-32 h-32 bg-amber-200 rounded-full filter blur-2xl opacity-50"></div>
-                    <div class="absolute -bottom-5 -right-5 w-32 h-32 bg-orange-200 rounded-full filter blur-2xl opacity-50"></div>
-                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="About Us" class="rounded-2xl shadow-2xl relative z-10 hover-scale">
-                </div>
+                <div><img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg" alt="About Us" class="rounded-2xl shadow-xl"></div>
             </div>
-        </div>
 
-        <!-- Statistics Section with Enhanced Cards -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 py-16">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-12">
-                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Our Impact</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">By the Numbers</h2>
-                    <div class="w-20 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full mt-3"></div>
-                </div>
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="stat-card rounded-2xl p-8 text-center shadow-lg hover-scale">
-                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-smile text-white text-3xl"></i>
-                        </div>
-                        <div class="text-4xl font-bold text-gray-900 mb-2">5000+</div>
-                        <div class="text-gray-600 font-semibold">Happy Customers</div>
-                        <p class="text-sm text-gray-500 mt-2">And counting</p>
-                    </div>
-                    <div class="stat-card rounded-2xl p-8 text-center shadow-lg hover-scale">
-                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-gift text-white text-3xl"></i>
-                        </div>
-                        <div class="text-4xl font-bold text-gray-900 mb-2">1000+</div>
-                        <div class="text-gray-600 font-semibold">Gifts Delivered</div>
-                        <p class="text-sm text-gray-500 mt-2">Across India</p>
-                    </div>
-                    <div class="stat-card rounded-2xl p-8 text-center shadow-lg hover-scale">
-                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-star text-white text-3xl"></i>
-                        </div>
-                        <div class="text-4xl font-bold text-gray-900 mb-2">4.9</div>
-                        <div class="text-gray-600 font-semibold">Customer Rating</div>
-                        <p class="text-sm text-gray-500 mt-2">Out of 5</p>
-                    </div>
-                </div>
+            <div class="bg-amber-50 rounded-2xl p-8 mb-16">
+                <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+                <p class="text-gray-700 leading-relaxed">To be India's most trusted corporate gifting partner by delivering exceptional quality, personalized service, and innovative gifting solutions that help businesses build lasting relationships.</p>
             </div>
-        </div>
 
-        <!-- Our Journey Timeline Section -->
-        <div class="container mx-auto px-6 py-16">
-            <div class="text-center mb-12">
-                <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider bg-amber-100 px-4 py-1 rounded-full">Our Journey</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">The GiftHaven Story</h2>
-                <p class="text-gray-600 mt-2 max-w-2xl mx-auto">From a small idea to India's trusted gifting partner</p>
+            <h2 class="text-3xl font-bold text-center mb-8">Our Journey</h2>
+            <div class="max-w-3xl mx-auto mb-16">
+                <div class="timeline-item"><h3 class="font-bold text-xl mb-1">2020 - The Beginning</h3><p class="text-gray-600">GiftHaven was founded with a vision to revolutionize corporate gifting in India.</p></div>
+                <div class="timeline-item"><h3 class="font-bold text-xl mb-1">2021 - Expanding Reach</h3><p class="text-gray-600">Expanded to 100+ cities, launched pan-India delivery network.</p></div>
+                <div class="timeline-item"><h3 class="font-bold text-xl mb-1">2022 - Custom Branding</h3><p class="text-gray-600">Introduced custom branding solutions for corporate clients.</p></div>
+                <div class="timeline-item"><h3 class="font-bold text-xl mb-1">2023 - 500+ Clients</h3><p class="text-gray-600">Reached milestone of 500+ corporate clients across India.</p></div>
+                <div class="timeline-item"><h3 class="font-bold text-xl mb-1">2024 - Present</h3><p class="text-gray-600">Serving 1000+ cities with dedicated account managers.</p></div>
             </div>
-            <div class="max-w-3xl mx-auto">
-                <div class="timeline-item">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">2020 - The Beginning</h3>
-                    <p class="text-gray-600">GiftHaven was founded with a vision to make gifting personal and meaningful. Started with just 50 curated products.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">2021 - Expanding Reach</h3>
-                    <p class="text-gray-600">Expanded to 100+ cities across India. Introduced same-day and midnight delivery options.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">2022 - Personalization Launch</h3>
-                    <p class="text-gray-600">Launched personalized gifts collection. Added custom engraving, photo printing, and message personalization.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">2023 - Corporate Gifting</h3>
-                    <p class="text-gray-600">Introduced dedicated corporate gifting solutions with bulk discounts and custom branding.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">2024 - Present</h3>
-                    <p class="text-gray-600">Serving 1000+ cities with 5000+ happy customers. Now offering eco-friendly packaging and carbon-neutral delivery.</p>
-                </div>
-            </div>
-        </div>
 
-        <!-- Our Promise Section with Enhanced Design -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 py-16">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-8">
-                        <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider bg-white/50 px-4 py-1 rounded-full">Our Commitment</span>
-                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">The GiftHaven Promise</h2>
-                    </div>
-                    <div class="bg-white rounded-2xl shadow-xl p-8 hover-scale">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-check-circle text-green-500 text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-800 mb-1">100% Quality Guarantee</h3>
-                                    <p class="text-sm text-gray-600">Every product undergoes strict quality checks</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-gift text-green-500 text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-800 mb-1">Free Gift Wrapping</h3>
-                                    <p class="text-sm text-gray-600">Personalized messages and premium packaging</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-truck text-green-500 text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-800 mb-1">Same-Day Delivery</h3>
-                                    <p class="text-sm text-gray-600">Available in major cities, order before 12 PM</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-headset text-green-500 text-xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-gray-800 mb-1">Dedicated Consultant</h3>
-                                    <p class="text-sm text-gray-600">Personalized assistance for every enquiry</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Our Values Section -->
-        <div class="container mx-auto px-6 py-16">
-            <div class="text-center mb-12">
-                <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider bg-amber-100 px-4 py-1 rounded-full">What Drives Us</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4">Our Core Values</h2>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
-                    <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-heart text-amber-500 text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-xl text-gray-800 mb-2">Passion</h3>
-                    <p class="text-gray-600">We pour our hearts into every gift we curate and every customer we serve.</p>
-                </div>
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
-                    <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-star text-amber-500 text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-xl text-gray-800 mb-2">Excellence</h3>
-                    <p class="text-gray-600">We strive for perfection in quality, service, and customer experience.</p>
-                </div>
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg hover-scale">
-                    <div class="w-16 h-16 bg-gradient-to-br from-amber-100 to-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-leaf text-amber-500 text-2xl"></i>
-                    </div>
-                    <h3 class="font-bold text-xl text-gray-800 mb-2">Sustainability</h3>
-                    <p class="text-gray-600">Committed to eco-friendly practices and responsible gifting.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA Section -->
-        <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white py-16">
-            <div class="container mx-auto px-6 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Make Someone's Day?</h2>
-                <p class="text-lg mb-8 opacity-90">Let us help you find the perfect gift that tells your story</p>
-                <div class="flex flex-wrap gap-4 justify-center">
-                    <a href="shop.html" class="inline-flex items-center gap-2 bg-white text-amber-600 font-bold px-8 py-3 rounded-full hover:shadow-xl transition transform hover:scale-105">
-                        <i class="fas fa-gift"></i>
-                        Explore Gifts
-                    </a>
-                    <button onclick="openEnquiryModal()" class="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white/10 transition">
-                        <i class="fas fa-envelope"></i>
-                        Make an Enquiry
-                    </button>
-                </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm value-card"><div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-star text-amber-600 text-2xl"></i></div><h3 class="font-bold">Excellence</h3><p class="text-gray-500 text-sm">Commitment to quality and service excellence</p></div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm value-card"><div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-handshake text-amber-600 text-2xl"></i></div><h3 class="font-bold">Integrity</h3><p class="text-gray-500 text-sm">Transparent dealings and honest practices</p></div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm value-card"><div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-lightbulb text-amber-600 text-2xl"></i></div><h3 class="font-bold">Innovation</h3><p class="text-gray-500 text-sm">Constantly evolving with gifting trends</p></div>
             </div>
         </div>
     </main>
 
     <div id="footer-container"></div>
-
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top group">
-        <i class="fas fa-arrow-up"></i>
-        <span class="tooltip">Back to Top</span>
-    </button>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/919876543210?text=Hello!%20I%20have%20a%20question%20about%20GiftHaven%20and%20your%20gifting%20services" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="whatsapp-float group">
-        <i class="fab fa-whatsapp"></i>
-        <span class="tooltip-left">Chat with us on WhatsApp</span>
-    </a>
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-gray-800 text-white w-10 h-10 rounded-full hidden items-center justify-center hover:bg-amber-500 transition z-50">↑</button>
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 left-6 bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-50"><i class="fab fa-whatsapp"></i></a>
 
     <script src="js/main.js"></script>
     <script src="js/enquiry-system.js"></script>
-    <script src="js/email-service.js"></script>
-    
     <script>
-        // Back to Top Button Functionality
-        const backToTopBtn = document.getElementById('backToTop');
-        
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
-        });
-        
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { if (window.scrollY > 300) backBtn.classList.add('flex'); else backBtn.classList.remove('flex'); });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     </script>
 </body>
 </html>

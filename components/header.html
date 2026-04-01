@@ -1,34 +1,350 @@
-<header class="bg-white shadow-md sticky top-0 z-40">
-    <nav class="container mx-auto px-6 py-4">
-        <div class="flex justify-between items-center flex-wrap">
-            <a href="index.html" class="text-2xl font-extrabold">
-                <span class="text-amber-500">Gift</span>Haven
+<header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6">
+        <!-- Top Bar with Logo, Navigation, and Enquiry Button in One Line -->
+        <div class="flex justify-between items-center py-3">
+            <a href="index.html" class="text-2xl font-extrabold tracking-tight shrink-0">
+                <span class="text-amber-600">Gift</span>Haven
+                <span class="text-xs text-gray-400 ml-1 font-normal">Corporate Gifting</span>
             </a>
             
-            <div class="hidden md:flex space-x-8">
-                <a href="index.html" class="text-gray-700 hover:text-amber-500 transition">Home</a>
-                <a href="shop.html" class="text-gray-700 hover:text-amber-500 transition">Shop</a>
-                <a href="about.html" class="text-gray-700 hover:text-amber-500 transition">About</a>
-                <a href="contact.html" class="text-gray-700 hover:text-amber-500 transition">Contact</a>
-            </div>
+            <!-- Main Navigation - Pages in One Line -->
+            <nav class="hidden lg:block">
+                <ul class="flex items-center space-x-8">
+                    <li><a href="index.html" class="text-gray-700 hover:text-amber-600 font-medium">Home</a></li>
+                    <li class="relative" id="products-menu-container">
+                        <button id="products-menu-btn" class="text-gray-700 hover:text-amber-600 font-medium inline-flex items-center gap-1 focus:outline-none">
+                            Products <i class="fas fa-chevron-down text-xs ml-1"></i>
+                        </button>
+                        <div id="products-dropdown" class="absolute left-0 top-full w-[900px] bg-white shadow-xl rounded-lg mt-2 hidden z-50">
+                            <div class="p-6">
+                                <div class="grid grid-cols-3 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="office">
+                                                <span>Office Gifts</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-office">
+                                                <a href="products.html?category=office&sub=desktops" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Desktops</a>
+                                                <a href="products.html?category=office&sub=watches" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Time Management Watches</a>
+                                                <a href="products.html?category=office&sub=planners" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Planners & Organisers</a>
+                                                <a href="products.html?category=office&sub=sippers" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Sippers & Mugs</a>
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="eco">
+                                                <span>Eco Friendly</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-eco">
+                                                <a href="products.html?category=eco&sub=desktop" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Desktop</a>
+                                                <a href="products.html?category=eco&sub=pad" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Pad with Stationery</a>
+                                                <a href="products.html?category=eco&sub=sustainable" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Sustainable Gifts</a>
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="pens">
+                                                <span>Pens & Stationery</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-pens">
+                                                <a href="products.html?category=stationery&sub=plastic-pens" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Gifting Plastic Pens</a>
+                                                <a href="products.html?category=stationery&sub=premium-pens" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Premium Pens</a>
+                                                <a href="products.html?category=stationery&sub=pen-sets" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Pen Sets</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="festive">
+                                                <span>Festive & Events</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-festive">
+                                                <a href="products.html?category=festive&sub=diwali" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Diwali Gifts</a>
+                                                <a href="products.html?category=festive&sub=festive" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Festive Gifts</a>
+                                                <a href="products.html?category=festive&sub=new-joinee" class="block text-gray-600 hover:text-amber-600 text-sm py-1">New Joinee Kits</a>
+                                                <a href="products.html?category=festive&sub=new-year" class="block text-gray-600 hover:text-amber-600 text-sm py-1">New Year Gifts</a>
+                                                <a href="products.html?category=festive&sub=womens-day" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Women's Day Gifts</a>
+                                                <a href="products.html?category=festive&sub=exhibition" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Exhibition</a>
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="ethic">
+                                                <span>Ethic Collection</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-ethic">
+                                                <a href="products.html?category=ethic&sub=misc" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Misc</a>
+                                                <a href="products.html?category=ethic&sub=penstand" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Penstand</a>
+                                                <a href="products.html?category=ethic&sub=paintings" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Paintings</a>
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <div class="category-header flex justify-between items-center font-bold text-amber-600 border-b border-amber-200 pb-2 cursor-pointer hover:text-amber-700 transition" data-cat="apparel">
+                                                <span>Apparels</span>
+                                                <i class="fas fa-chevron-down text-xs transition-transform duration-200 category-arrow"></i>
+                                            </div>
+                                            <div class="subcategory-list mt-3 space-y-2 pl-2 hidden" id="subcat-apparel">
+                                                <a href="products.html?category=apparel&sub=caps" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Caps</a>
+                                                <a href="products.html?category=apparel&sub=jackets" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Jackets</a>
+                                                <a href="products.html?category=apparel&sub=tshirts" class="block text-gray-600 hover:text-amber-600 text-sm py-1">T-Shirts</a>
+                                                <a href="products.html?category=apparel&sub=accessories" class="block text-gray-600 hover:text-amber-600 text-sm py-1">Accessories</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Column 3 - Empty or can be used for featured items if needed -->
+                                    <div>
+                                        <!-- Space left empty - can be used for future content -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="about.html" class="text-gray-700 hover:text-amber-600 font-medium">About Us</a></li>
+                    <li><a href="clientele.html" class="text-gray-700 hover:text-amber-600 font-medium">Clientele</a></li>
+                    <li><a href="contact.html" class="text-gray-700 hover:text-amber-600 font-medium">Contact Us</a></li>
+                </ul>
+            </nav>
             
-            <button id="enquiry-icon-btn" class="relative bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-full transition">
+            <button id="enquiry-icon-btn" class="relative bg-amber-100 hover:bg-amber-200 px-5 py-2 rounded-full transition flex items-center gap-2 shrink-0">
                 <i class="fas fa-envelope text-amber-700"></i>
-                <span class="ml-2">Enquiry</span>
+                <span class="hidden sm:inline text-sm font-medium text-amber-700">Enquiry</span>
                 <span id="enquiry-badge" class="absolute -top-2 -right-2 bg-amber-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
-            </button>
-            
-            <button id="mobile-menu-btn" class="md:hidden text-2xl">
-                <i class="fas fa-bars"></i>
             </button>
         </div>
         
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
-            <a href="index.html" class="block py-2 text-gray-700 hover:text-amber-500">Home</a>
-            <a href="shop.html" class="block py-2 text-gray-700 hover:text-amber-500">Shop</a>
-            <a href="about.html" class="block py-2 text-gray-700 hover:text-amber-500">About</a>
-            <a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-500">Contact</a>
+        <!-- Mobile Menu Button -->
+        <div class="lg:hidden flex justify-between items-center py-3">
+            <button id="mobile-menu-btn" class="text-2xl text-gray-600">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button id="mobile-enquiry-btn" class="bg-amber-100 px-4 py-2 rounded-full flex items-center gap-2">
+                <i class="fas fa-envelope text-amber-700"></i>
+                <span class="text-sm font-medium">Enquiry</span>
+            </button>
         </div>
-    </nav>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden py-4 border-t border-gray-100">
+            <ul class="space-y-3">
+                <li><a href="index.html" class="block py-2 text-gray-700 hover:text-amber-600">Home</a></li>
+                <li>
+                    <button id="mobile-products-toggle" class="flex justify-between items-center w-full py-2 text-gray-700 hover:text-amber-600">
+                        Products <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <div id="mobile-products-submenu" class="hidden pl-4 mt-2 space-y-3">
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Office Gifts</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=office&sub=desktops" class="block py-1 text-sm text-gray-600">Desktops</a>
+                                <a href="products.html?category=office&sub=watches" class="block py-1 text-sm text-gray-600">Time Management Watches</a>
+                                <a href="products.html?category=office&sub=planners" class="block py-1 text-sm text-gray-600">Planners & Organisers</a>
+                                <a href="products.html?category=office&sub=sippers" class="block py-1 text-sm text-gray-600">Sippers & Mugs</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Eco Friendly</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=eco&sub=desktop" class="block py-1 text-sm text-gray-600">Desktop</a>
+                                <a href="products.html?category=eco&sub=pad" class="block py-1 text-sm text-gray-600">Pad with Stationery</a>
+                                <a href="products.html?category=eco&sub=sustainable" class="block py-1 text-sm text-gray-600">Sustainable Gifts</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Pens & Stationery</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=stationery&sub=plastic-pens" class="block py-1 text-sm text-gray-600">Gifting Plastic Pens</a>
+                                <a href="products.html?category=stationery&sub=premium-pens" class="block py-1 text-sm text-gray-600">Premium Pens</a>
+                                <a href="products.html?category=stationery&sub=pen-sets" class="block py-1 text-sm text-gray-600">Pen Sets</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Festive & Events</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=festive&sub=diwali" class="block py-1 text-sm text-gray-600">Diwali Gifts</a>
+                                <a href="products.html?category=festive&sub=festive" class="block py-1 text-sm text-gray-600">Festive Gifts</a>
+                                <a href="products.html?category=festive&sub=new-joinee" class="block py-1 text-sm text-gray-600">New Joinee Kits</a>
+                                <a href="products.html?category=festive&sub=new-year" class="block py-1 text-sm text-gray-600">New Year Gifts</a>
+                                <a href="products.html?category=festive&sub=womens-day" class="block py-1 text-sm text-gray-600">Women's Day Gifts</a>
+                                <a href="products.html?category=festive&sub=exhibition" class="block py-1 text-sm text-gray-600">Exhibition</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Ethic Collection</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=ethic&sub=misc" class="block py-1 text-sm text-gray-600">Misc</a>
+                                <a href="products.html?category=ethic&sub=penstand" class="block py-1 text-sm text-gray-600">Penstand</a>
+                                <a href="products.html?category=ethic&sub=paintings" class="block py-1 text-sm text-gray-600">Paintings</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="mobile-category-accordion w-full flex justify-between items-center text-left font-semibold text-amber-600 py-1">
+                                <span>Apparels</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="mobile-subcategory-list hidden pl-3 mt-1 space-y-1">
+                                <a href="products.html?category=apparel&sub=caps" class="block py-1 text-sm text-gray-600">Caps</a>
+                                <a href="products.html?category=apparel&sub=jackets" class="block py-1 text-sm text-gray-600">Jackets</a>
+                                <a href="products.html?category=apparel&sub=tshirts" class="block py-1 text-sm text-gray-600">T-Shirts</a>
+                                <a href="products.html?category=apparel&sub=accessories" class="block py-1 text-sm text-gray-600">Accessories</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="about.html" class="block py-2 text-gray-700 hover:text-amber-600">About Us</a></li>
+                <li><a href="clientele.html" class="block py-2 text-gray-700 hover:text-amber-600">Clientele</a></li>
+                <li><a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-600">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
 </header>
+
+<script>
+    // Products dropdown toggle (click to open/close)
+    const productsBtn = document.getElementById('products-menu-btn');
+    const productsDropdown = document.getElementById('products-dropdown');
+    
+    if (productsBtn && productsDropdown) {
+        productsBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            productsDropdown.classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            if (icon) {
+                if (productsDropdown.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            if (productsBtn && productsDropdown && !productsBtn.contains(e.target) && !productsDropdown.contains(e.target)) {
+                if (!productsDropdown.classList.contains('hidden')) {
+                    productsDropdown.classList.add('hidden');
+                    const icon = productsBtn.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                }
+            }
+        });
+        
+        productsDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+    
+    // Category accordion functionality (Desktop)
+    const categoryHeaders = document.querySelectorAll('.category-header');
+    
+    categoryHeaders.forEach(header => {
+        header.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const categoryId = this.getAttribute('data-cat');
+            const subcatList = document.getElementById(`subcat-${categoryId}`);
+            const icon = this.querySelector('.category-arrow');
+            
+            if (subcatList) {
+                if (subcatList.classList.contains('hidden')) {
+                    subcatList.classList.remove('hidden');
+                    if (icon) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                } else {
+                    subcatList.classList.add('hidden');
+                    if (icon) {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                }
+            }
+        });
+    });
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+    
+    // Mobile products main toggle
+    const mobileProductsToggle = document.getElementById('mobile-products-toggle');
+    const mobileProductsSubmenu = document.getElementById('mobile-products-submenu');
+    if (mobileProductsToggle && mobileProductsSubmenu) {
+        mobileProductsToggle.addEventListener('click', () => {
+            mobileProductsSubmenu.classList.toggle('hidden');
+            const icon = mobileProductsToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            }
+        });
+    }
+    
+    // Mobile category accordions
+    const mobileCategoryBtns = document.querySelectorAll('.mobile-category-accordion');
+    mobileCategoryBtns.forEach(btn => {
+        const subcatList = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        
+        if (subcatList) {
+            subcatList.classList.add('hidden');
+        }
+        
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (subcatList) {
+                subcatList.classList.toggle('hidden');
+                if (icon) {
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                }
+            }
+        });
+    });
+    
+    // Enquiry buttons
+    const mobileEnquiryBtn = document.getElementById('mobile-enquiry-btn');
+    const enquiryIconBtn = document.getElementById('enquiry-icon-btn');
+    
+    if (mobileEnquiryBtn && typeof openEnquiryModal === 'function') {
+        mobileEnquiryBtn.addEventListener('click', openEnquiryModal);
+    }
+    
+    if (enquiryIconBtn && typeof openEnquiryModal === 'function') {
+        enquiryIconBtn.addEventListener('click', openEnquiryModal);
+    }
+</script>

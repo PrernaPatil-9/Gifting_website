@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>GiftHaven - Send Gifts to India | Online Gift Delivery</title>
+    <title>GiftHaven - Corporate Gifting Solutions | Premium Gift Delivery India</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -275,6 +275,15 @@
             border-style: solid;
             border-color: transparent transparent transparent #1f2937;
         }
+        
+        /* Corporate Card Styles */
+        .corporate-card {
+            transition: all 0.3s ease;
+        }
+        .corporate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -291,37 +300,41 @@
                     <div class="text-center md:text-left z-10">
                         
                         <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-4">
-                            Send Gifts to 
-                            <span class="gradient-text">India</span>
-                            <br>with Love
+                            Premium Corporate
+                            <span class="gradient-text">Gifting</span>
+                            <br>Solutions
                         </h1>
                         
                         <p class="text-gray-600 text-lg mb-6 leading-relaxed">
-                            Same-day delivery across 1000+ cities. Fresh flowers, premium cakes, personalized gifts & more. 
-                            Enquire now for exclusive offers and free gift wrapping.
+                            Elevate your brand with thoughtfully curated corporate gifts. From employee appreciation to client relations, 
+                            we deliver excellence with every gift across India.
                         </p>
                         
                         <!-- Delivery Highlights -->
                         <div class="flex flex-wrap justify-center md:justify-start gap-4 mb-8">
                             <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm">
-                                <i class="fas fa-bolt text-amber-500 text-sm"></i>
-                                <span class="text-sm font-medium">Same Day Delivery</span>
+                                <i class="fas fa-building text-amber-500 text-sm"></i>
+                                <span class="text-sm font-medium">500+ Corporate Clients</span>
                             </div>
                             <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm">
-                                <i class="fas fa-gift text-amber-500 text-sm"></i>
-                                <span class="text-sm font-medium">Free Gift Wrap</span>
+                                <i class="fas fa-truck-fast text-amber-500 text-sm"></i>
+                                <span class="text-sm font-medium">Pan-India Delivery</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm">
+                                <i class="fas fa-palette text-amber-500 text-sm"></i>
+                                <span class="text-sm font-medium">Custom Branding</span>
                             </div>
                         </div>
                         
                         <div class="flex flex-wrap gap-4 justify-center md:justify-start">
-                            <a href="shop.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold px-6 py-3 rounded-full transition transform hover:scale-105 shadow-lg">
+                            <a href="products.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold px-6 py-3 rounded-full transition transform hover:scale-105 shadow-lg">
                                 <i class="fas fa-gift"></i>
-                                Explore Gifts
+                                Explore Products
                                 <i class="fas fa-arrow-right text-sm"></i>
                             </a>
                             <button id="quickEnquiryBtn" class="inline-flex items-center gap-2 border-2 border-amber-300 bg-white text-amber-600 font-semibold px-6 py-3 rounded-full hover:bg-amber-50 transition shadow-md">
                                 <i class="fas fa-envelope"></i>
-                                Quick Enquiry
+                                Request a Quote
                             </button>
                         </div>
                     </div>
@@ -331,42 +344,42 @@
                         <div class="carousel-container relative rounded-2xl shadow-2xl overflow-hidden">
                             <!-- Carousel Slides -->
                             <div id="carouselSlides" class="carousel-slide flex transition-transform duration-500 ease-in-out">
-                                <!-- Slide 1 - Birthday Special -->
+                                <!-- Slide 1 - Corporate Gifting -->
                                 <div class="w-full flex-shrink-0 relative">
-                                    <img src="assets/images/vibrant-playful-table-adorned-with-towering-stack-birthday-gifts_896973-2409.avif" alt="Birthday Special" class="w-full h-96 object-cover">
+                                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Corporate Gifting" class="w-full h-96 object-cover">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
-                                        <div class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🎂 Birthday Special</div>
-                                        <h3 class="text-white text-2xl font-bold mb-2">Up to 40% Off</h3>
-                                        <p class="text-white/90 text-sm mb-3">on birthday cakes & hampers</p>
-                                        <a href="shop.html?occasion=birthday" class="inline-flex items-center gap-2 bg-white text-amber-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
-                                            Shop Now <i class="fas fa-arrow-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                
-                                <!-- Slide 2 - Anniversary Offer -->
-                                <div class="w-full flex-shrink-0 relative">
-                                    <img src="assets/images/I3.webp" alt="Anniversary Special" class="w-full h-96 object-cover">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
-                                        <div class="inline-block bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">💝 Anniversary Special</div>
-                                        <h3 class="text-white text-2xl font-bold mb-2">Free Personalization</h3>
-                                        <p class="text-white/90 text-sm mb-3">on all anniversary gifts + free rose bouquet</p>
-                                        <a href="shop.html?occasion=anniversary" class="inline-flex items-center gap-2 bg-white text-rose-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
-                                            Shop Now <i class="fas fa-arrow-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                                
-                                <!-- Slide 3 - Corporate Gifting -->
-                                <div class="w-full flex-shrink-0 relative">
-                                    <img src="assets/images/I2.webp" alt="Corporate Gifting" class="w-full h-96 object-cover">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
-                                        <div class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🏢 Corporate Special</div>
+                                        <div class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🏢 Corporate Special</div>
                                         <h3 class="text-white text-2xl font-bold mb-2">Bulk Enquiry Discounts</h3>
                                         <p class="text-white/90 text-sm mb-3">Get special pricing for 10+ units | Custom branding available</p>
-                                        <button onclick="openEnquiryModal()" class="inline-flex items-center gap-2 bg-white text-emerald-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                        <button onclick="openEnquiryModal()" class="inline-flex items-center gap-2 bg-white text-amber-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
                                             Enquire Now <i class="fas fa-envelope"></i>
                                         </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Slide 2 - Employee Gifts -->
+                                <div class="w-full flex-shrink-0 relative">
+                                    <img src="assets/images/G2.jpg" alt="Employee Gifts" class="w-full h-96 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
+                                        <div class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">👥 Employee Recognition</div>
+                                        <h3 class="text-white text-2xl font-bold mb-2">Reward & Appreciate</h3>
+                                        <p class="text-white/90 text-sm mb-3">Customized gifts for employee milestones and achievements</p>
+                                        <a href="products.html?category=festive&sub=new-joinee" class="inline-flex items-center gap-2 bg-white text-emerald-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                            Explore Now <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Slide 3 - Festive Gifting -->
+                                <div class="w-full flex-shrink-0 relative">
+                                    <img src="assets/images/G1.jpg" alt="Festive Gifts" class="w-full h-96 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
+                                        <div class="inline-block bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🎉 Festive Special</div>
+                                        <h3 class="text-white text-2xl font-bold mb-2">Diwali & Festival Gifts</h3>
+                                        <p class="text-white/90 text-sm mb-3">Premium hampers for all festive occasions</p>
+                                        <a href="products.html?category=festive&sub=diwali" class="inline-flex items-center gap-2 bg-white text-rose-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                            Shop Now <i class="fas fa-arrow-right"></i>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -390,12 +403,12 @@
                         <!-- Trust Badge Below Carousel -->
                         <div class="flex justify-center gap-4 mt-4">
                             <div class="flex items-center gap-1 text-xs text-gray-500">
-                                <i class="fas fa-check-circle text-green-500"></i>
-                                <span>10K+ Happy Customers</span>
+                                <i class="fas fa-building text-amber-500"></i>
+                                <span>500+ Corporate Clients</span>
                             </div>
                             <div class="flex items-center gap-1 text-xs text-gray-500">
-                                <i class="fas fa-clock text-amber-500"></i>
-                                <span>Same Day Delivery</span>
+                                <i class="fas fa-truck-fast text-amber-500"></i>
+                                <span>Pan-India Delivery</span>
                             </div>
                             <div class="flex items-center gap-1 text-xs text-gray-500">
                                 <i class="fas fa-star text-yellow-500"></i>
@@ -407,77 +420,91 @@
             </div>
         </section>
 
-        <!-- Trust Badges Row -->
+        <!-- Trust Badges Row - Corporate Focus -->
         <section class="bg-white border-b border-gray-100 py-4">
             <div class="container mx-auto px-4">
                 <div class="flex flex-wrap justify-center gap-6 md:gap-12">
                     <div class="flex items-center gap-2 text-gray-600">
-                        <i class="fas fa-check-circle text-amber-500 text-xl"></i>
-                        <span class="text-sm">10,000+ Happy Customers</span>
+                        <i class="fas fa-building text-amber-500 text-xl"></i>
+                        <span class="text-sm">500+ Corporate Clients</span>
                     </div>
                     <div class="flex items-center gap-2 text-gray-600">
                         <i class="fas fa-map-marker-alt text-amber-500 text-xl"></i>
                         <span class="text-sm">1000+ Cities Served</span>
                     </div>
                     <div class="flex items-center gap-2 text-gray-600">
-                        <i class="fas fa-star text-amber-500 text-xl"></i>
-                        <span class="text-sm">4.9★ Customer Rating</span>
+                        <i class="fas fa-palette text-amber-500 text-xl"></i>
+                        <span class="text-sm">Custom Branding Available</span>
                     </div>
                     <div class="flex items-center gap-2 text-gray-600">
-                        <i class="fas fa-leaf text-amber-500 text-xl"></i>
-                        <span class="text-sm">Eco-Friendly Packaging</span>
+                        <i class="fas fa-headset text-amber-500 text-xl"></i>
+                        <span class="text-sm">Dedicated Account Manager</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Shop by Category -->
+        <!-- Shop by Category - Corporate Categories -->
         <section class="py-12 bg-gray-50">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-8">
-                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Shop by Category</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">Find the Perfect Gift</h2>
+                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Corporate Collections</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">Gifting Categories</h2>
                     <div class="w-20 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full mt-3"></div>
                 </div>
                 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=cakes'">
-                        <img src="assets/images/D1.webp" alt="Cakes" class="w-full h-full object-cover">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=office'">
+                        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Office Gifts" class="w-full h-full object-cover">
                         <div class="absolute inset-0 flex items-center justify-center z-10">
                             <div class="text-center text-white">
-                                <i class="fas fa-birthday-cake text-3xl mb-2"></i>
-                                <h3 class="text-xl font-bold">Cakes</h3>
-                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                                <i class="fas fa-briefcase text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Office Gifts</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=flowers'">
-                        <img src="assets/images/f1.jpg" alt="Flowers" class="w-full h-full object-cover">
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=eco'">
+                        <img src="https://images.pexels.com/photos/196647/pexels-photo-196647.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Eco Friendly" class="w-full h-full object-cover">
                         <div class="absolute inset-0 flex items-center justify-center z-10">
                             <div class="text-center text-white">
-                                <i class="fas fa-seedling text-3xl mb-2"></i>
-                                <h3 class="text-xl font-bold">Flowers</h3>
-                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                                <i class="fas fa-leaf text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Eco Friendly</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=personalized'">
-                        <img src="assets/images/I3.webp" alt="Personalized" class="w-full h-full object-cover">
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=stationery'">
+                        <img src="https://images.pexels.com/photos/1166651/pexels-photo-1166651.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Pens & Stationery" class="w-full h-full object-cover">
                         <div class="absolute inset-0 flex items-center justify-center z-10">
                             <div class="text-center text-white">
-                                <i class="fas fa-mug-hot text-3xl mb-2"></i>
-                                <h3 class="text-xl font-bold">Personalized</h3>
-                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                                <i class="fas fa-pen text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Pens & Stationery</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=combo'">
-                        <img src="assets/images/G1.webp" alt="Combos" class="w-full h-full object-cover">
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=festive'">
+                        <img src="https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Festive & Events" class="w-full h-full object-cover">
                         <div class="absolute inset-0 flex items-center justify-center z-10">
                             <div class="text-center text-white">
-                                <i class="fas fa-gift text-3xl mb-2"></i>
-                                <h3 class="text-xl font-bold">Gift Combos</h3>
-                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                                <i class="fas fa-calendar-alt text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Festive & Events</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=ethic'">
+                        <img src="https://images.pexels.com/photos/2790094/pexels-photo-2790094.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Ethic Collection" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-palette text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Ethic Collection</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-card group cursor-pointer h-48" onclick="window.location.href='products.html?category=apparel'">
+                        <img src="https://images.pexels.com/photos/2387877/pexels-photo-2387877.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Apparels" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-tshirt text-2xl mb-1"></i>
+                                <h3 class="text-sm font-bold">Apparels</h3>
                             </div>
                         </div>
                     </div>
@@ -485,7 +512,7 @@
             </div>
         </section>
 
-        <!-- Special Delivery Options Banner -->
+        <!-- Special Delivery Options Banner - Corporate Focus -->
         <section class="py-8 delivery-banner">
             <div class="container mx-auto px-4">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -495,33 +522,33 @@
                         <p class="text-xs text-gray-600">Order before 12 PM</p>
                     </div>
                     <div class="p-3">
-                        <i class="fas fa-moon text-2xl text-amber-600 mb-2"></i>
-                        <p class="font-semibold text-gray-800">Midnight Delivery</p>
-                        <p class="text-xs text-gray-600">Surprise at 12 AM</p>
+                        <i class="fas fa-tag text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Bulk Discounts</p>
+                        <p class="text-xs text-gray-600">For 10+ units</p>
                     </div>
                     <div class="p-3">
-                        <i class="fas fa-calendar-alt text-2xl text-amber-600 mb-2"></i>
-                        <p class="font-semibold text-gray-800">Fixed Time Delivery</p>
-                        <p class="text-xs text-gray-600">Choose your slot</p>
+                        <i class="fas fa-pen-fancy text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Custom Branding</p>
+                        <p class="text-xs text-gray-600">Logo & Packaging</p>
                     </div>
                     <div class="p-3">
-                        <i class="fas fa-gift text-2xl text-amber-600 mb-2"></i>
-                        <p class="font-semibold text-gray-800">Free Gift Wrapping</p>
-                        <p class="text-xs text-gray-600">With every order</p>
+                        <i class="fas fa-headset text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Dedicated Support</p>
+                        <p class="text-xs text-gray-600">Account Manager</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Featured Products -->
+        <!-- Featured Products - Corporate Gifts (No Prices) -->
         <section class="py-12 bg-white">
             <div class="container mx-auto px-4">
                 <div class="flex justify-between items-center mb-8">
                     <div>
-                        <span class="text-amber-500 font-semibold text-sm uppercase">Best Sellers</span>
-                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Popular Gifts</h2>
+                        <span class="text-amber-500 font-semibold text-sm uppercase">Corporate Collection</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Premium Corporate Gifts</h2>
                     </div>
-                    <a href="shop.html" class="text-amber-600 font-semibold hover:text-amber-700 flex items-center gap-1">
+                    <a href="products.html" class="text-amber-600 font-semibold hover:text-amber-700 flex items-center gap-1">
                         View All <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -531,99 +558,70 @@
             </div>
         </section>
 
-        <!-- Gift by Occasion -->
-        <section class="py-12 bg-gray-50">
-            <div class="container mx-auto px-4">
-                <div class="text-center mb-8">
-                    <span class="text-amber-500 font-semibold text-sm uppercase">Celebrate Every Moment</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Gifts by Occasion</h2>
-                </div>
-                
-                <div class="flex flex-wrap justify-center gap-3 mb-8">
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Birthday</button>
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Anniversary</button>
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Wedding</button>
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Valentine's Day</button>
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Rakhi</button>
-                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Diwali</button>
-                </div>
-                
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=birthday'">
-                        <img src="assets/images/vibrant-playful-table-adorned-with-towering-stack-birthday-gifts_896973-2409.avif" alt="Birthday" class="w-full h-40 object-cover">
-                        <div class="p-3 text-center">
-                            <h3 class="font-semibold">Birthday Gifts</h3>
-                            <p class="text-xs text-gray-500">Starting ₹499</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=anniversary'">
-                        <img src="assets/images/A1.webp" alt="Anniversary" class="w-full h-40 object-cover">
-                        <div class="p-3 text-center">
-                            <h3 class="font-semibold">Anniversary Gifts</h3>
-                            <p class="text-xs text-gray-500">Starting ₹799</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=wedding'">
-                        <img src="assets/images/W1.jpg" alt="Wedding" class="w-full h-40 object-cover">
-                        <div class="p-3 text-center">
-                            <h3 class="font-semibold">Wedding Gifts</h3>
-                            <p class="text-xs text-gray-500">Starting ₹1,499</p>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=corporate'">
-                        <img src="assets/images/I2.webp" alt="Corporate" class="w-full h-40 object-cover">
-                        <div class="p-3 text-center">
-                            <h3 class="font-semibold">Corporate Gifts</h3>
-                            <p class="text-xs text-gray-500">Bulk Enquiry</p>
-                        </div>
-                    </div>
+        <!-- Corporate Benefits Banner -->
+        <section class="py-16 bg-amber-600 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <i class="fas fa-gem text-4xl mb-4 opacity-80"></i>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Corporate Gifting Made Simple</h2>
+                <p class="text-lg mb-6 max-w-2xl mx-auto opacity-90">One platform, endless possibilities. Let us handle your corporate gifting needs from start to finish.</p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="openEnquiryModal()" class="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white/10 transition">
+                        <i class="fas fa-envelope"></i> Request a Quote
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Testimonials -->
+        <!-- Testimonials - Corporate Clients -->
         <section class="py-12 bg-white">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-8">
                     <i class="fas fa-quote-left text-3xl text-amber-400 mb-3"></i>
-                    <h2 class="text-3xl font-bold text-gray-900">What Our Customers Say</h2>
+                    <h2 class="text-3xl font-bold text-gray-900">Trusted by Leading Brands</h2>
+                    <p class="text-gray-500 mt-2">What our corporate clients say about us</p>
                 </div>
                 
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
                         <div class="flex items-center gap-3 mb-3">
-                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-building text-amber-600"></i>
+                            </div>
                             <div>
-                                <p class="font-semibold text-gray-900">Priya Sharma</p>
+                                <p class="font-semibold text-gray-900">TechCorp India</p>
                                 <div class="text-amber-400 text-sm">★★★★★</div>
                             </div>
                         </div>
-                        <p class="text-gray-600 text-sm">"Amazing service! Got the cake delivered at midnight for my husband's birthday. He was so surprised! Highly recommend GiftHaven."</p>
-                        <p class="text-xs text-gray-400 mt-2">Birthday Cake Delivery • Mumbai</p>
+                        <p class="text-gray-600 text-sm">"Excellent service and premium quality products. Their team helped us with custom branding for 500+ Diwali hampers. Highly recommended!"</p>
+                        <p class="text-xs text-gray-400 mt-2">HR Manager • 500+ employees</p>
                     </div>
                     
                     <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
                         <div class="flex items-center gap-3 mb-3">
-                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-chart-line text-amber-600"></i>
+                            </div>
                             <div>
-                                <p class="font-semibold text-gray-900">Rahul Mehta</p>
+                                <p class="font-semibold text-gray-900">FinServe Global</p>
                                 <div class="text-amber-400 text-sm">★★★★★</div>
                             </div>
                         </div>
-                        <p class="text-gray-600 text-sm">"The personalized photo frame was exquisite! Enquiry process was smooth and delivery was prompt. Will definitely order again."</p>
-                        <p class="text-xs text-gray-400 mt-2">Anniversary Gift • Delhi</p>
+                        <p class="text-gray-600 text-sm">"The enquiry process was smooth, and they delivered personalized gifts across 8 cities. Our employees loved the thoughtful curation."</p>
+                        <p class="text-xs text-gray-400 mt-2">VP Operations</p>
                     </div>
                     
                     <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
                         <div class="flex items-center gap-3 mb-3">
-                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-handshake text-amber-600"></i>
+                            </div>
                             <div>
-                                <p class="font-semibold text-gray-900">Anjali Nair</p>
+                                <p class="font-semibold text-gray-900">Apex Consultants</p>
                                 <div class="text-amber-400 text-sm">★★★★★</div>
                             </div>
                         </div>
-                        <p class="text-gray-600 text-sm">"Great collection of corporate gifts! The team helped me with bulk enquiry and customization. Excellent experience!"</p>
-                        <p class="text-xs text-gray-400 mt-2">Corporate Gifting • Bangalore</p>
+                        <p class="text-gray-600 text-sm">"Exceptional corporate gifting partner! Their attention to detail and timely delivery made our client appreciation program a huge success."</p>
+                        <p class="text-xs text-gray-400 mt-2">Partnership Director</p>
                     </div>
                 </div>
             </div>
@@ -632,10 +630,10 @@
         <!-- Newsletter -->
         <section class="py-12 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
             <div class="container mx-auto px-4 text-center">
-                <h2 class="text-2xl md:text-3xl font-bold mb-3">Get 20% Off Your First Enquiry</h2>
-                <p class="mb-5 opacity-90">Subscribe to get exclusive offers, gift guides & early access to sales</p>
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">Get Corporate Updates</h2>
+                <p class="mb-5 opacity-90">Subscribe for exclusive offers, gifting trends, and early access to festive collections</p>
                 <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                    <input type="email" id="newsEmail" placeholder="Enter your email" class="flex-1 px-5 py-3 rounded-full text-gray-800 focus:outline-none">
+                    <input type="email" id="newsEmail" placeholder="Work email address" class="flex-1 px-5 py-3 rounded-full text-gray-800 focus:outline-none">
                     <button id="newsSubscribeBtn" class="bg-white text-amber-600 px-6 py-3 rounded-full font-semibold hover:shadow-lg transition">Subscribe</button>
                 </div>
                 <p class="text-xs mt-3 opacity-75">No spam. Unsubscribe anytime.</p>
@@ -652,12 +650,12 @@
     </button>
 
     <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/919876543210?text=Hello!%20I%20have%20a%20question%20about%20gifts" 
+    <a href="https://wa.me/919876543210?text=Hello!%20I%20need%20corporate%20gifting%20assistance" 
        target="_blank" 
        rel="noopener noreferrer" 
        class="whatsapp-float group">
         <i class="fab fa-whatsapp"></i>
-        <span class="tooltip-left">Chat with us on WhatsApp</span>
+        <span class="tooltip-left">Chat with us</span>
     </a>
 
     <script src="js/main.js"></script>
@@ -771,21 +769,13 @@
             newsBtn.addEventListener('click', function() {
                 const email = document.getElementById('newsEmail').value;
                 if(email && email.includes('@')) {
-                    alert('Thank you for subscribing! Check your inbox for 20% off code.');
+                    alert('Thank you for subscribing! We\'ll share corporate gifting updates.');
                     document.getElementById('newsEmail').value = '';
                 } else {
                     alert('Please enter a valid email address');
                 }
             });
         }
-        
-        // Occasion badge click handlers
-        document.querySelectorAll('.occasion-badge').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const occasion = this.innerText.toLowerCase();
-                window.location.href = `shop.html?occasion=${occasion}`;
-            });
-        });
     </script>
 </body>
 </html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Gifts - GiftHaven Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1); }
+        .category-sidebar a.active { background: #f59e0b; color: white; }
+        .subcategory-link { transition: all 0.2s; }
+        .subcategory-link:hover { color: #f59e0b; padding-left: 5px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="header-container"></div>
+    <div id="modal-container"></div>
+
+    <main class="container mx-auto px-6 py-12">
+        <h1 class="text-4xl font-bold mb-2">Corporate Gift Collection</h1>
+        <p class="text-gray-500 mb-8">Premium corporate gifts for every occasion and budget</p>
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Categories -->
+            <div class="lg:w-1/4">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                    <h3 class="font-bold text-lg mb-4 text-gray-800">Categories</h3>
+                    
+                    <!-- Office Gifts -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="office">
+                            Office Gifts <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="office">
+                            <a href="#" data-cat="office" data-sub="desktops" class="subcategory-link block text-sm text-gray-600 py-1">Desktops</a>
+                            <a href="#" data-cat="office" data-sub="watches" class="subcategory-link block text-sm text-gray-600 py-1">Time Management Watches</a>
+                            <a href="#" data-cat="office" data-sub="planners" class="subcategory-link block text-sm text-gray-600 py-1">Planners & Organisers</a>
+                            <a href="#" data-cat="office" data-sub="sippers" class="subcategory-link block text-sm text-gray-600 py-1">Sippers & Mugs</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Eco Friendly -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="eco">
+                            Eco Friendly <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="eco">
+                            <a href="#" data-cat="eco" data-sub="desktop" class="subcategory-link block text-sm text-gray-600 py-1">Desktop</a>
+                            <a href="#" data-cat="eco" data-sub="pad" class="subcategory-link block text-sm text-gray-600 py-1">Pad with Stationery</a>
+                            <a href="#" data-cat="eco" data-sub="sustainable" class="subcategory-link block text-sm text-gray-600 py-1">Sustainable Gifts</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pens & Stationery -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="stationery">
+                            Pens & Stationery <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="stationery">
+                            <a href="#" data-cat="stationery" data-sub="plastic-pens" class="subcategory-link block text-sm text-gray-600 py-1">Gifting Plastic Pens</a>
+                            <a href="#" data-cat="stationery" data-sub="premium-pens" class="subcategory-link block text-sm text-gray-600 py-1">Premium Pens</a>
+                            <a href="#" data-cat="stationery" data-sub="pen-sets" class="subcategory-link block text-sm text-gray-600 py-1">Pen Sets</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Festive & Events -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="festive">
+                            Festive & Events <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="festive">
+                            <a href="#" data-cat="festive" data-sub="diwali" class="subcategory-link block text-sm text-gray-600 py-1">Diwali Gifts</a>
+                            <a href="#" data-cat="festive" data-sub="festive" class="subcategory-link block text-sm text-gray-600 py-1">Festive Gifts</a>
+                            <a href="#" data-cat="festive" data-sub="new-joinee" class="subcategory-link block text-sm text-gray-600 py-1">New Joinee Kits</a>
+                            <a href="#" data-cat="festive" data-sub="new-year" class="subcategory-link block text-sm text-gray-600 py-1">New Year Gifts</a>
+                            <a href="#" data-cat="festive" data-sub="womens-day" class="subcategory-link block text-sm text-gray-600 py-1">Women's Day Gifts</a>
+                            <a href="#" data-cat="festive" data-sub="exhibition" class="subcategory-link block text-sm text-gray-600 py-1">Exhibition</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Ethic Collection -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="ethic">
+                            Ethic Collection <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="ethic">
+                            <a href="#" data-cat="ethic" data-sub="misc" class="subcategory-link block text-sm text-gray-600 py-1">Misc</a>
+                            <a href="#" data-cat="ethic" data-sub="penstand" class="subcategory-link block text-sm text-gray-600 py-1">Penstand</a>
+                            <a href="#" data-cat="ethic" data-sub="paintings" class="subcategory-link block text-sm text-gray-600 py-1">Paintings</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Apparels -->
+                    <div class="mb-4">
+                        <button class="category-main w-full text-left font-semibold text-gray-700 py-2 flex justify-between items-center" data-category="apparel">
+                            Apparels <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="subcategory-list hidden pl-4 mt-2 space-y-1" data-parent="apparel">
+                            <a href="#" data-cat="apparel" data-sub="caps" class="subcategory-link block text-sm text-gray-600 py-1">Caps</a>
+                            <a href="#" data-cat="apparel" data-sub="jackets" class="subcategory-link block text-sm text-gray-600 py-1">Jackets</a>
+                            <a href="#" data-cat="apparel" data-sub="tshirts" class="subcategory-link block text-sm text-gray-600 py-1">T-Shirts</a>
+                            <a href="#" data-cat="apparel" data-sub="accessories" class="subcategory-link block text-sm text-gray-600 py-1">Accessories</a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t">
+                        <button id="viewAllBtn" class="w-full bg-amber-500 text-white py-2 rounded-lg hover:bg-amber-600 transition">View All Products</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="lg:w-3/4">
+                <div class="mb-4 flex justify-between items-center">
+                    <p class="text-gray-600"><span id="productCount">0</span> products found</p>
+                    <select id="sortSelect" class="px-4 py-2 border rounded-lg">
+                        <option value="default">Sort by</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-gray-800 text-white w-10 h-10 rounded-full hidden items-center justify-center hover:bg-amber-500 transition z-50">↑</button>
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 left-6 bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-50"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-system.js"></script>
+    
+    <script>
+        // Product Database
+        const allProducts = [
+            { id: 1, name: "Executive Desk Organizer", category: "office", subcategory: "desktops", image: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg", description: "Premium wooden desk organizer for executives" },
+            { id: 2, name: "Classic Leather Watch", category: "office", subcategory: "watches", image: "https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg", description: "Elegant leather strap watch for professionals" },
+            { id: 3, name: "Premium Planner 2024", category: "office", subcategory: "planners", image: "https://images.pexels.com/photos/210661/pexels-photo-210661.jpeg", description: "Leather-bound daily planner with notes" },
+            { id: 4, name: "Custom Engraved Mug", category: "office", subcategory: "sippers", image: "https://images.pexels.com/photos/1441122/pexels-photo-1441122.jpeg", description: "Ceramic mug with custom logo" },
+            { id: 5, name: "Bamboo Desk Set", category: "eco", subcategory: "desktop", image: "https://images.pexels.com/photos/196647/pexels-photo-196647.jpeg", description: "Eco-friendly bamboo desk accessories" },
+            { id: 6, name: "Recycled Notebook Set", category: "eco", subcategory: "pad", image: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg", description: "Set of 3 notebooks made from recycled paper" },
+            { id: 7, name: "Jute Gift Hamper", category: "eco", subcategory: "sustainable", image: "https://images.pexels.com/photos/2994097/pexels-photo-2994097.jpeg", description: "Sustainable jute hamper with organic products" },
+            { id: 8, name: "Ballpoint Pen Set", category: "stationery", subcategory: "plastic-pens", image: "https://images.pexels.com/photos/1166651/pexels-photo-1166651.jpeg", description: "Set of 10 ballpoint pens with logo" },
+            { id: 9, name: "Metal Fountain Pen", category: "stationery", subcategory: "premium-pens", image: "https://images.pexels.com/photos/207891/pexels-photo-207891.jpeg", description: "Luxury metal fountain pen with gift box" },
+            { id: 10, name: "Luxury Pen Set", category: "stationery", subcategory: "pen-sets", image: "https://images.pexels.com/photos/261763/pexels-photo-261763.jpeg", description: "Premium pen set with leather case" },
+            { id: 11, name: "Diwali Gift Hamper", category: "festive", subcategory: "diwali", image: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg", description: "Luxury Diwali gift box with sweets and decor" },
+            { id: 12, name: "Festive Candle Set", category: "festive", subcategory: "festive", image: "https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg", description: "Set of scented candles in festive packaging" },
+            { id: 13, name: "Welcome Kit", category: "festive", subcategory: "new-joinee", image: "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg", description: "Complete welcome kit for new employees" },
+            { id: 14, name: "New Year Calendar", category: "festive", subcategory: "new-year", image: "https://images.pexels.com/photos/209679/pexels-photo-209679.jpeg", description: "Custom calendar for the new year" },
+            { id: 15, name: "Women's Day Hamper", category: "festive", subcategory: "womens-day", image: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg", description: "Special hamper for women's day celebration" },
+            { id: 16, name: "Exhibition Giveaway Kit", category: "festive", subcategory: "exhibition", image: "https://images.pexels.com/photos/3184405/pexels-photo-3184405.jpeg", description: "Branded giveaway items for exhibitions" },
+            { id: 17, name: "Handcrafted Pen Stand", category: "ethic", subcategory: "penstand", image: "https://images.pexels.com/photos/160741/pen-holder-stand-desk-160741.jpeg", description: "Artisanal pen stand made by local craftsmen" },
+            { id: 18, name: "Abstract Painting", category: "ethic", subcategory: "paintings", image: "https://images.pexels.com/photos/2790094/pexels-photo-2790094.jpeg", description: "Original artwork by local artists" },
+            { id: 19, name: "Corporate Cap", category: "apparel", subcategory: "caps", image: "https://images.pexels.com/photos/270919/pexels-photo-270919.jpeg", description: "Custom embroidered caps" },
+            { id: 20, name: "Premium Jacket", category: "apparel", subcategory: "jackets", image: "https://images.pexels.com/photos/2387877/pexels-photo-2387877.jpeg", description: "Branded jackets for corporate events" }
+        ];
+
+        let currentProducts = [...allProducts];
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const sort = document.getElementById('sortSelect').value;
+            let products = [...currentProducts];
+            
+            if (sort === 'name') products.sort((a, b) => a.name.localeCompare(b.name));
+            
+            grid.innerHTML = products.map(p => `
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <img src="${p.image}" class="h-48 w-full object-cover" alt="${p.name}">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">${p.name}</h3>
+                        <p class="text-gray-500 text-sm mt-1">${p.description}</p>
+                        <div class="flex gap-2 mt-3">
+                            <a href="product-detail.html?id=${p.id}" class="text-amber-600 text-sm font-medium hover:text-amber-800">View Details →</a>
+                            <button data-id="${p.id}" class="add-enquiry-btn bg-amber-500 text-white text-sm px-3 py-1 rounded-full hover:bg-amber-600 transition">
+                                <i class="fas fa-envelope mr-1"></i>Enquire
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('productCount').innerText = products.length;
+            attachProductEvents();
+        }
+
+        function filterProducts(category, subcategory) {
+            if (!category) {
+                currentProducts = [...allProducts];
+            } else if (subcategory) {
+                currentProducts = allProducts.filter(p => p.category === category && p.subcategory === subcategory);
+            } else {
+                currentProducts = allProducts.filter(p => p.category === category);
+            }
+            renderProducts();
+        }
+
+        function attachProductEvents() {
+            document.querySelectorAll('.add-enquiry-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.dataset.id);
+                    const product = allProducts.find(p => p.id === id);
+                    if (product && typeof handleAddToEnquiry === 'function') {
+                        handleAddToEnquiry({ currentTarget: btn });
+                    } else if (product && typeof openEnquiryModal === 'function') {
+                        openEnquiryModal();
+                    }
+                });
+            });
+        }
+
+        // Category dropdown toggles
+        document.querySelectorAll('.category-main').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sublist = btn.nextElementSibling;
+                if (sublist) sublist.classList.toggle('hidden');
+                btn.querySelector('i').classList.toggle('fa-chevron-down');
+                btn.querySelector('i').classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Subcategory click handlers
+        document.querySelectorAll('.subcategory-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = link.dataset.cat;
+                const subcategory = link.dataset.sub;
+                filterProducts(category, subcategory);
+                document.querySelectorAll('.subcategory-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        document.getElementById('viewAllBtn').addEventListener('click', () => {
+            filterProducts(null, null);
+            document.querySelectorAll('.subcategory-link').forEach(l => l.classList.remove('active'));
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', renderProducts);
+
+        // URL params handling
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryParam = urlParams.get('category');
+        const subParam = urlParams.get('sub');
+        if (categoryParam) filterProducts(categoryParam, subParam);
+        else renderProducts();
+
+        // Back to top
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backBtn.classList.add('flex');
+            else backBtn.classList.remove('flex');
+        });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Clientele - GiftHaven Corporate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div id="header-container"></div>
+    <div id="modal-container"></div>
+
+    <main>
+        <section class="bg-gradient-to-r from-amber-500 to-orange-500 text-white py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-5xl font-bold mb-4">Our Valued Clients</h1>
+                <p class="text-xl opacity-90">Trusted by 500+ businesses across India</p>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white rounded-xl p-6 text-center shadow-md"><div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-building text-3xl text-amber-600"></i></div><h3 class="font-bold text-xl">TechCorp India</h3><p class="text-gray-500 text-sm">IT & Technology</p></div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-md"><div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-chart-line text-3xl text-amber-600"></i></div><h3 class="font-bold text-xl">FinServe Global</h3><p class="text-gray-500 text-sm">Financial Services</p></div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-md"><div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-handshake text-3xl text-amber-600"></i></div><h3 class="font-bold text-xl">Apex Consultants</h3><p class="text-gray-500 text-sm">Management Consulting</p></div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-md"><div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-shopping-cart text-3xl text-amber-600"></i></div><h3 class="font-bold text-xl">RetailMax Group</h3><p class="text-gray-500 text-sm">Retail & E-commerce</p></div>
+            </div>
+
+            <div class="bg-amber-50 rounded-2xl p-8 text-center">
+                <h2 class="text-2xl font-bold mb-4">Join Our Growing List of Clients</h2>
+                <p class="text-gray-600 mb-6">Become a part of the GiftHaven family and experience premium corporate gifting solutions.</p>
+                <button onclick="openEnquiryModal()" class="bg-amber-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-amber-700 transition">Request a Consultation</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-gray-800 text-white w-10 h-10 rounded-full hidden items-center justify-center hover:bg-amber-500 transition z-50">↑</button>
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 left-6 bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-50"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-system.js"></script>
+    <script>
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { if (window.scrollY > 300) backBtn.classList.add('flex'); else backBtn.classList.remove('flex'); });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>
