@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>GiftHaven - Send Gifts to India | Online Gift Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .carousel-dot {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .carousel-dot:hover {
+            background: #f59e0b;
+            transform: scale(1.2);
+        }
+        
+        .carousel-dot.active {
+            background: #f59e0b;
+            width: 24px;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Hover Scale Effect */
+        .hover-scale {
+            transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.05);
+        }
+        .hover-scale:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Category Card Styles */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            cursor: pointer;
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+        .category-card:hover::before {
+            background: linear-gradient(135deg, rgba(245,158,11,0.4) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .category-card img {
+            transition: transform 0.5s ease;
+        }
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Delivery Banner */
+        .delivery-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            transition: all 0.3s ease;
+            border: 1px solid #fef3c7;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #f59e0b;
+        }
+        
+        /* Occasion Badge */
+        .occasion-badge {
+            transition: all 0.3s ease;
+        }
+        .occasion-badge:hover {
+            background: #f59e0b;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Slide Animation */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        /* Back to Top Button Styles */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* Tooltip Styles */
+        .tooltip {
+            position: absolute;
+            right: 70px;
+            background: #1f2937;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .back-to-top:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-5px);
+        }
+        
+        .whatsapp-float:hover .tooltip-left {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(5px);
+        }
+        
+        .tooltip-left {
+            position: absolute;
+            left: 70px;
+            background: #1f2937;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .tooltip-left::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent #1f2937 transparent transparent;
+        }
+        
+        .tooltip::before {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent transparent #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div id="header-container"></div>
+    <div id="modal-container"></div>
+
+    <main>
+        <!-- Hero Section with 3-Banner Carousel -->
+        <section class="relative bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 overflow-hidden">
+            <div class="container mx-auto px-4 md:px-6 py-8 md:py-12">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Left Content -->
+                    <div class="text-center md:text-left z-10">
+                        
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-4">
+                            Send Gifts to 
+                            <span class="gradient-text">India</span>
+                            <br>with Love
+                        </h1>
+                        
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Same-day delivery across 1000+ cities. Fresh flowers, premium cakes, personalized gifts & more. 
+                            Enquire now for exclusive offers and free gift wrapping.
+                        </p>
+                        
+                        <!-- Delivery Highlights -->
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4 mb-8">
+                            <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm">
+                                <i class="fas fa-bolt text-amber-500 text-sm"></i>
+                                <span class="text-sm font-medium">Same Day Delivery</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white rounded-full px-4 py-2 shadow-sm">
+                                <i class="fas fa-gift text-amber-500 text-sm"></i>
+                                <span class="text-sm font-medium">Free Gift Wrap</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                            <a href="shop.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold px-6 py-3 rounded-full transition transform hover:scale-105 shadow-lg">
+                                <i class="fas fa-gift"></i>
+                                Explore Gifts
+                                <i class="fas fa-arrow-right text-sm"></i>
+                            </a>
+                            <button id="quickEnquiryBtn" class="inline-flex items-center gap-2 border-2 border-amber-300 bg-white text-amber-600 font-semibold px-6 py-3 rounded-full hover:bg-amber-50 transition shadow-md">
+                                <i class="fas fa-envelope"></i>
+                                Quick Enquiry
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - 3 Banner Carousel -->
+                    <div class="relative">
+                        <div class="carousel-container relative rounded-2xl shadow-2xl overflow-hidden">
+                            <!-- Carousel Slides -->
+                            <div id="carouselSlides" class="carousel-slide flex transition-transform duration-500 ease-in-out">
+                                <!-- Slide 1 - Birthday Special -->
+                                <div class="w-full flex-shrink-0 relative">
+                                    <img src="assets/images/vibrant-playful-table-adorned-with-towering-stack-birthday-gifts_896973-2409.avif" alt="Birthday Special" class="w-full h-96 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
+                                        <div class="inline-block bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🎂 Birthday Special</div>
+                                        <h3 class="text-white text-2xl font-bold mb-2">Up to 40% Off</h3>
+                                        <p class="text-white/90 text-sm mb-3">on birthday cakes & hampers</p>
+                                        <a href="shop.html?occasion=birthday" class="inline-flex items-center gap-2 bg-white text-amber-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                            Shop Now <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Slide 2 - Anniversary Offer -->
+                                <div class="w-full flex-shrink-0 relative">
+                                    <img src="assets/images/I3.webp" alt="Anniversary Special" class="w-full h-96 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
+                                        <div class="inline-block bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">💝 Anniversary Special</div>
+                                        <h3 class="text-white text-2xl font-bold mb-2">Free Personalization</h3>
+                                        <p class="text-white/90 text-sm mb-3">on all anniversary gifts + free rose bouquet</p>
+                                        <a href="shop.html?occasion=anniversary" class="inline-flex items-center gap-2 bg-white text-rose-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                            Shop Now <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Slide 3 - Corporate Gifting -->
+                                <div class="w-full flex-shrink-0 relative">
+                                    <img src="assets/images/I2.webp" alt="Corporate Gifting" class="w-full h-96 object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6">
+                                        <div class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 w-fit">🏢 Corporate Special</div>
+                                        <h3 class="text-white text-2xl font-bold mb-2">Bulk Enquiry Discounts</h3>
+                                        <p class="text-white/90 text-sm mb-3">Get special pricing for 10+ units | Custom branding available</p>
+                                        <button onclick="openEnquiryModal()" class="inline-flex items-center gap-2 bg-white text-emerald-600 px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition w-fit">
+                                            Enquire Now <i class="fas fa-envelope"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Carousel Navigation Buttons -->
+                            <button id="prevBtn" class="carousel-btn absolute left-3 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition z-20">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button id="nextBtn" class="carousel-btn absolute right-3 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition z-20">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            
+                            <!-- Carousel Dots -->
+                            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+                                <div class="carousel-dot w-2 h-2 rounded-full bg-white/60 transition-all" data-index="0"></div>
+                                <div class="carousel-dot w-2 h-2 rounded-full bg-white/60 transition-all" data-index="1"></div>
+                                <div class="carousel-dot w-2 h-2 rounded-full bg-white/60 transition-all" data-index="2"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Trust Badge Below Carousel -->
+                        <div class="flex justify-center gap-4 mt-4">
+                            <div class="flex items-center gap-1 text-xs text-gray-500">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span>10K+ Happy Customers</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-gray-500">
+                                <i class="fas fa-clock text-amber-500"></i>
+                                <span>Same Day Delivery</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-xs text-gray-500">
+                                <i class="fas fa-star text-yellow-500"></i>
+                                <span>4.9★ Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges Row -->
+        <section class="bg-white border-b border-gray-100 py-4">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-6 md:gap-12">
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="fas fa-check-circle text-amber-500 text-xl"></i>
+                        <span class="text-sm">10,000+ Happy Customers</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="fas fa-map-marker-alt text-amber-500 text-xl"></i>
+                        <span class="text-sm">1000+ Cities Served</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="fas fa-star text-amber-500 text-xl"></i>
+                        <span class="text-sm">4.9★ Customer Rating</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-gray-600">
+                        <i class="fas fa-leaf text-amber-500 text-xl"></i>
+                        <span class="text-sm">Eco-Friendly Packaging</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop by Category -->
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Shop by Category</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">Find the Perfect Gift</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full mt-3"></div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=cakes'">
+                        <img src="assets/images/D1.webp" alt="Cakes" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-birthday-cake text-3xl mb-2"></i>
+                                <h3 class="text-xl font-bold">Cakes</h3>
+                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=flowers'">
+                        <img src="assets/images/f1.jpg" alt="Flowers" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-seedling text-3xl mb-2"></i>
+                                <h3 class="text-xl font-bold">Flowers</h3>
+                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=personalized'">
+                        <img src="assets/images/I3.webp" alt="Personalized" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-mug-hot text-3xl mb-2"></i>
+                                <h3 class="text-xl font-bold">Personalized</h3>
+                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-card group cursor-pointer h-56" onclick="window.location.href='shop.html?category=combo'">
+                        <img src="assets/images/G1.webp" alt="Combos" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center z-10">
+                            <div class="text-center text-white">
+                                <i class="fas fa-gift text-3xl mb-2"></i>
+                                <h3 class="text-xl font-bold">Gift Combos</h3>
+                                <p class="text-sm opacity-0 group-hover:opacity-100 transition">Shop Now →</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Delivery Options Banner -->
+        <section class="py-8 delivery-banner">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-3">
+                        <i class="fas fa-bolt text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Same Day Delivery</p>
+                        <p class="text-xs text-gray-600">Order before 12 PM</p>
+                    </div>
+                    <div class="p-3">
+                        <i class="fas fa-moon text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Midnight Delivery</p>
+                        <p class="text-xs text-gray-600">Surprise at 12 AM</p>
+                    </div>
+                    <div class="p-3">
+                        <i class="fas fa-calendar-alt text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Fixed Time Delivery</p>
+                        <p class="text-xs text-gray-600">Choose your slot</p>
+                    </div>
+                    <div class="p-3">
+                        <i class="fas fa-gift text-2xl text-amber-600 mb-2"></i>
+                        <p class="font-semibold text-gray-800">Free Gift Wrapping</p>
+                        <p class="text-xs text-gray-600">With every order</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <span class="text-amber-500 font-semibold text-sm uppercase">Best Sellers</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Popular Gifts</h2>
+                    </div>
+                    <a href="shop.html" class="text-amber-600 font-semibold hover:text-amber-700 flex items-center gap-1">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Products loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift by Occasion -->
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <span class="text-amber-500 font-semibold text-sm uppercase">Celebrate Every Moment</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Gifts by Occasion</h2>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Birthday</button>
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Anniversary</button>
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Wedding</button>
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Valentine's Day</button>
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Rakhi</button>
+                    <button class="occasion-badge px-5 py-2 bg-white rounded-full text-sm font-medium text-gray-700 shadow-sm hover:bg-amber-500 hover:text-white transition">Diwali</button>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=birthday'">
+                        <img src="assets/images/vibrant-playful-table-adorned-with-towering-stack-birthday-gifts_896973-2409.avif" alt="Birthday" class="w-full h-40 object-cover">
+                        <div class="p-3 text-center">
+                            <h3 class="font-semibold">Birthday Gifts</h3>
+                            <p class="text-xs text-gray-500">Starting ₹499</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=anniversary'">
+                        <img src="assets/images/A1.webp" alt="Anniversary" class="w-full h-40 object-cover">
+                        <div class="p-3 text-center">
+                            <h3 class="font-semibold">Anniversary Gifts</h3>
+                            <p class="text-xs text-gray-500">Starting ₹799</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=wedding'">
+                        <img src="assets/images/W1.jpg" alt="Wedding" class="w-full h-40 object-cover">
+                        <div class="p-3 text-center">
+                            <h3 class="font-semibold">Wedding Gifts</h3>
+                            <p class="text-xs text-gray-500">Starting ₹1,499</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl overflow-hidden shadow-md hover-scale cursor-pointer" onclick="window.location.href='shop.html?occasion=corporate'">
+                        <img src="assets/images/I2.webp" alt="Corporate" class="w-full h-40 object-cover">
+                        <div class="p-3 text-center">
+                            <h3 class="font-semibold">Corporate Gifts</h3>
+                            <p class="text-xs text-gray-500">Bulk Enquiry</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <i class="fas fa-quote-left text-3xl text-amber-400 mb-3"></i>
+                    <h2 class="text-3xl font-bold text-gray-900">What Our Customers Say</h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-gray-900">Priya Sharma</p>
+                                <div class="text-amber-400 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">"Amazing service! Got the cake delivered at midnight for my husband's birthday. He was so surprised! Highly recommend GiftHaven."</p>
+                        <p class="text-xs text-gray-400 mt-2">Birthday Cake Delivery • Mumbai</p>
+                    </div>
+                    
+                    <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-gray-900">Rahul Mehta</p>
+                                <div class="text-amber-400 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">"The personalized photo frame was exquisite! Enquiry process was smooth and delivery was prompt. Will definitely order again."</p>
+                        <p class="text-xs text-gray-400 mt-2">Anniversary Gift • Delhi</p>
+                    </div>
+                    
+                    <div class="testimonial-card bg-white rounded-xl p-5 shadow-md">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-semibold text-gray-900">Anjali Nair</p>
+                                <div class="text-amber-400 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">"Great collection of corporate gifts! The team helped me with bulk enquiry and customization. Excellent experience!"</p>
+                        <p class="text-xs text-gray-400 mt-2">Corporate Gifting • Bangalore</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="py-12 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-3">Get 20% Off Your First Enquiry</h2>
+                <p class="mb-5 opacity-90">Subscribe to get exclusive offers, gift guides & early access to sales</p>
+                <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="email" id="newsEmail" placeholder="Enter your email" class="flex-1 px-5 py-3 rounded-full text-gray-800 focus:outline-none">
+                    <button id="newsSubscribeBtn" class="bg-white text-amber-600 px-6 py-3 rounded-full font-semibold hover:shadow-lg transition">Subscribe</button>
+                </div>
+                <p class="text-xs mt-3 opacity-75">No spam. Unsubscribe anytime.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top group">
+        <i class="fas fa-arrow-up"></i>
+        <span class="tooltip">Back to Top</span>
+    </button>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210?text=Hello!%20I%20have%20a%20question%20about%20gifts" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="whatsapp-float group">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip-left">Chat with us on WhatsApp</span>
+    </a>
+
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-system.js"></script>
+    <script src="js/email-service.js"></script>
+    
+    <!-- Carousel JavaScript -->
+    <script>
+        // Carousel functionality
+        const slides = document.getElementById('carouselSlides');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+        const totalSlides = 3;
+        let autoPlayInterval;
+
+        function updateCarousel() {
+            const slideWidth = slides.parentElement.clientWidth;
+            slides.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                    dot.style.width = '24px';
+                    dot.style.backgroundColor = '#f59e0b';
+                } else {
+                    dot.classList.remove('active');
+                    dot.style.width = '8px';
+                    dot.style.backgroundColor = 'rgba(255,255,255,0.6)';
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        // Event listeners
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => updateCarousel());
+
+        // Start carousel
+        startAutoPlay();
+        
+        // Pause on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        if (carouselContainer) {
+            carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+            carouselContainer.addEventListener('mouseleave', startAutoPlay);
+        }
+
+        // Back to Top Button Functionality
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Quick Enquiry button
+        const quickBtn = document.getElementById('quickEnquiryBtn');
+        if(quickBtn && typeof openEnquiryModal === 'function') {
+            quickBtn.addEventListener('click', openEnquiryModal);
+        }
+        
+        // Newsletter subscription
+        const newsBtn = document.getElementById('newsSubscribeBtn');
+        if(newsBtn) {
+            newsBtn.addEventListener('click', function() {
+                const email = document.getElementById('newsEmail').value;
+                if(email && email.includes('@')) {
+                    alert('Thank you for subscribing! Check your inbox for 20% off code.');
+                    document.getElementById('newsEmail').value = '';
+                } else {
+                    alert('Please enter a valid email address');
+                }
+            });
+        }
+        
+        // Occasion badge click handlers
+        document.querySelectorAll('.occasion-badge').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const occasion = this.innerText.toLowerCase();
+                window.location.href = `shop.html?occasion=${occasion}`;
+            });
+        });
+    </script>
+</body>
+</html>

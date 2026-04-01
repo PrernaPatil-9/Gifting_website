@@ -1,0 +1,34 @@
+<header class="bg-white shadow-md sticky top-0 z-40">
+    <nav class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center flex-wrap">
+            <a href="index.html" class="text-2xl font-extrabold">
+                <span class="text-amber-500">Gift</span>Haven
+            </a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-amber-500 transition">Home</a>
+                <a href="shop.html" class="text-gray-700 hover:text-amber-500 transition">Shop</a>
+                <a href="about.html" class="text-gray-700 hover:text-amber-500 transition">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-amber-500 transition">Contact</a>
+            </div>
+            
+            <button id="enquiry-icon-btn" class="relative bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-full transition">
+                <i class="fas fa-envelope text-amber-700"></i>
+                <span class="ml-2">Enquiry</span>
+                <span id="enquiry-badge" class="absolute -top-2 -right-2 bg-amber-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </button>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+            <a href="index.html" class="block py-2 text-gray-700 hover:text-amber-500">Home</a>
+            <a href="shop.html" class="block py-2 text-gray-700 hover:text-amber-500">Shop</a>
+            <a href="about.html" class="block py-2 text-gray-700 hover:text-amber-500">About</a>
+            <a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-500">Contact</a>
+        </div>
+    </nav>
+</header>

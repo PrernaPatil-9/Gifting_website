@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GiftHaven | We're Here to Help</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .slide-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        
+        .slide-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+        
+        .fade-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* Hover Effects */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.2, 0.95, 0.4, 1.05);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Form Input Styles */
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .form-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+            outline: none;
+        }
+        
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, #f59e0b, #dc2626, #f59e0b);
+            border-radius: 1rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Contact Card Styles */
+        .contact-card-modern {
+            background: linear-gradient(135deg, #ffffff 0%, #fef9f1 100%);
+            transition: all 0.4s cubic-bezier(0.2, 0.95, 0.4, 1.05);
+        }
+        
+        .contact-card-modern:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #fef9f1 0%, #ffffff 100%);
+        }
+        
+        /* Decorative Elements */
+        .bg-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        /* Back to Top Button Styles */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b, #dc2626);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* Tooltip Styles */
+        .tooltip {
+            position: absolute;
+            right: 70px;
+            background: #1f2937;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .back-to-top:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-5px);
+        }
+        
+        .whatsapp-float:hover .tooltip-left {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(5px);
+        }
+        
+        .tooltip-left {
+            position: absolute;
+            left: 70px;
+            background: #1f2937;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .tooltip-left::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent #1f2937 transparent transparent;
+        }
+        
+        .tooltip::before {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: transparent transparent transparent #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 via-white to-amber-50">
+
+    <div id="header-container"></div>
+    <div id="modal-container"></div>
+
+    <main>
+        <!-- Modern Hero Section with Abstract Design -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-amber-600 via-orange-500 to-amber-600">
+            <!-- Abstract Background Elements -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full filter blur-3xl"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-yellow-300 rounded-full filter blur-2xl"></div>
+            </div>
+            
+            <div class="relative container mx-auto px-6 py-20 md:py-28">
+                <div class="text-center max-w-3xl mx-auto fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md rounded-full px-5 py-2 mb-6 border border-white/30">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                        </span>
+                        <span class="text-sm font-medium text-white">24/7 Support Available</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-black text-white mb-4 leading-tight">
+                        Let's Create Something
+                        <span class="text-yellow-200">Beautiful</span>
+                    </h1>
+                    <p class="text-white/90 text-lg md:text-xl mb-8 leading-relaxed">
+                        Whether you're looking for the perfect gift or need assistance with your enquiry,<br>
+                        our gifting experts are here to help you make every moment special.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="#contact-form" class="inline-flex items-center gap-2 bg-white text-amber-600 font-bold px-8 py-3 rounded-full hover:shadow-xl transition transform hover:scale-105">
+                            <i class="fas fa-paper-plane"></i>
+                            Start a Conversation
+                        </a>
+                        <a href="tel:+919876543210" class="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white/10 transition">
+                            <i class="fas fa-phone-alt"></i>
+                            Call Us Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Curved Bottom Edge -->
+            <div class="absolute bottom-0 left-0 right-0">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" fill="#fef9f1">
+                    <path d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6 py-16">
+            <!-- Floating Contact Options -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 -mt-16 relative z-20 mb-16">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover-lift cursor-pointer group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-phone-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Call Us</h3>
+                    <p class="text-gray-500 text-sm mt-1">+91 98765 43210</p>
+                    <p class="text-xs text-amber-500 mt-2 opacity-0 group-hover:opacity-100 transition">Click to call →</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover-lift cursor-pointer group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">WhatsApp</h3>
+                    <p class="text-gray-500 text-sm mt-1">+91 98765 43210</p>
+                    <p class="text-xs text-green-500 mt-2 opacity-0 group-hover:opacity-100 transition">Message us →</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover-lift cursor-pointer group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-400 to-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Email Us</h3>
+                    <p class="text-gray-500 text-sm mt-1">hello@gifthaven.com</p>
+                    <p class="text-xs text-red-500 mt-2 opacity-0 group-hover:opacity-100 transition">Send email →</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover-lift cursor-pointer group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">Response Time</h3>
+                    <p class="text-gray-500 text-sm mt-1">Within 2 Hours</p>
+                    <p class="text-xs text-blue-500 mt-2 opacity-0 group-hover:opacity-100 transition">Quick support →</p>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Contact Form Section - Left Side -->
+                <div class="slide-left">
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-8">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fas fa-comment-dots text-white text-3xl"></i>
+                                <h2 class="text-3xl font-bold text-white">Send a Message</h2>
+                            </div>
+                            <p class="text-amber-100 text-sm">We'll get back to you within 2 hours during business hours</p>
+                        </div>
+                        
+                        <form id="contact-form" class="p-8 space-y-5">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2 text-sm">
+                                        <i class="fas fa-user text-amber-500 mr-1"></i> Full Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="contact-name" required 
+                                        class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-amber-400 transition"
+                                        placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2 text-sm">
+                                        <i class="fas fa-envelope text-amber-500 mr-1"></i> Email <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="email" id="contact-email" required 
+                                        class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-amber-400 transition"
+                                        placeholder="john@example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2 text-sm">
+                                        <i class="fas fa-phone text-amber-500 mr-1"></i> Phone Number
+                                    </label>
+                                    <input type="tel" id="contact-phone" 
+                                        class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-amber-400 transition"
+                                        placeholder="+91 98765 43210">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2 text-sm">
+                                        <i class="fas fa-tag text-amber-500 mr-1"></i> Subject
+                                    </label>
+                                    <select id="contact-subject" class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-amber-400 transition bg-white">
+                                        <option value="general">General Inquiry</option>
+                                        <option value="gift-suggestion">Gift Suggestion</option>
+                                        <option value="corporate">Corporate Gifting</option>
+                                        <option value="order-support">Order Support</option>
+                                        <option value="feedback">Feedback</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2 text-sm">
+                                    <i class="fas fa-pencil-alt text-amber-500 mr-1"></i> Your Message <span class="text-red-500">*</span>
+                                </label>
+                                <textarea id="contact-message" rows="5" required 
+                                    class="form-input w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-amber-400 transition resize-none"
+                                    placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2 group">
+                                <i class="fas fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+                                Send Message
+                                <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                            </button>
+                            
+                            <p class="text-xs text-gray-400 text-center mt-4 flex items-center justify-center gap-1">
+                                <i class="fas fa-shield-alt text-amber-500"></i>
+                                Your information is secure and encrypted
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Side - Contact Info & Map -->
+                <div class="slide-right space-y-6">
+                    <!-- Office Location Card -->
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover-lift">
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-900 px-6 py-5">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-amber-400 text-xl"></i>
+                                <h3 class="text-white font-bold text-xl">Our Headquarters</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="relative h-56 rounded-xl overflow-hidden mb-4">
+                                <img src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Office Location" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                    <div class="bg-white rounded-full p-4 shadow-2xl glow-animation">
+                                        <i class="fas fa-map-pin text-amber-500 text-2xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 mb-2"><i class="fas fa-location-dot text-amber-500 mr-2"></i> 123 Gift Lane, Andheri East, Mumbai - 400069</p>
+                            <p class="text-gray-600 text-sm"><i class="fas fa-train text-amber-500 mr-2"></i> Nearest Metro: Andheri Station (5 mins walk)</p>
+                            <button class="mt-4 text-amber-600 font-semibold text-sm hover:text-amber-700 transition flex items-center gap-1">
+                                Get Directions <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours Card -->
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-6 shadow-xl">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-white text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-800 text-xl mb-3">Business Hours</h3>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center pb-2 border-b border-amber-200">
+                                        <span class="text-gray-600">Monday - Friday</span>
+                                        <span class="font-semibold text-gray-800">9:00 AM - 8:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pb-2 border-b border-amber-200">
+                                        <span class="text-gray-600">Saturday</span>
+                                        <span class="font-semibold text-gray-800">10:00 AM - 6:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-gray-600">Sunday</span>
+                                        <span class="font-semibold text-amber-600">Closed (Emergency Support Available)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="mt-20">
+                <div class="text-center mb-12">
+                    <span class="text-amber-500 font-semibold text-sm uppercase tracking-wider bg-amber-100 px-4 py-1 rounded-full">FAQ</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-600 mt-2">Find quick answers to common questions</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition">
+                        <div class="flex gap-4">
+                            <i class="fas fa-gift text-2xl text-amber-500 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">How do I add products to enquiry?</h4>
+                                <p class="text-gray-600 text-sm">Simply click the "Add to Enquiry" button on any product. Your selected items will be saved and you can review them in the enquiry modal.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition">
+                        <div class="flex gap-4">
+                            <i class="fas fa-clock text-2xl text-amber-500 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">What's the response time for enquiries?</h4>
+                                <p class="text-gray-600 text-sm">We respond to all enquiries within 2 hours during business hours. For urgent requests, please call our support number.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition">
+                        <div class="flex gap-4">
+                            <i class="fas fa-truck text-2xl text-amber-500 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">Do you offer same-day delivery?</h4>
+                                <p class="text-gray-600 text-sm">Yes! Same-day delivery is available in major cities for orders placed before 12 PM. Midnight delivery also available.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition">
+                        <div class="flex gap-4">
+                            <i class="fas fa-building text-2xl text-amber-500 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-2">Corporate gifting options?</h4>
+                                <p class="text-gray-600 text-sm">We offer bulk discounts, custom branding, and dedicated account managers for corporate orders. Contact us for a quote.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top group">
+        <i class="fas fa-arrow-up"></i>
+        <span class="tooltip">Back to Top</span>
+    </button>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210?text=Hello!%20I%20have%20a%20question%20about%20your%20gifting%20services" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="whatsapp-float group">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip-left">Chat with us on WhatsApp</span>
+    </a>
+
+    <script src="js/main.js"></script>
+    <script src="js/enquiry-system.js"></script>
+    <script src="js/email-service.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contact-form');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('contact-name')?.value;
+                    const email = document.getElementById('contact-email')?.value;
+                    const phone = document.getElementById('contact-phone')?.value;
+                    const subject = document.getElementById('contact-subject')?.value;
+                    const message = document.getElementById('contact-message')?.value;
+                    
+                    if (!name || !email || !message) {
+                        showToast('Please fill all required fields', 'error');
+                        return;
+                    }
+                    
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                    submitBtn.disabled = true;
+                    
+                    const formData = { 
+                        name, 
+                        email, 
+                        phone, 
+                        message: `Subject: ${subject}\n\nMessage: ${message}` 
+                    };
+                    
+                    const success = await sendEnquiryEmail(formData, 'Contact Form Submission');
+                    
+                    if (success) {
+                        showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+                        contactForm.reset();
+                    } else {
+                        showToast('Failed to send message. Please try again.', 'error');
+                    }
+                    
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+            }
+            
+            // Quick contact actions
+            document.querySelectorAll('.hover-lift').forEach(card => {
+                card.addEventListener('click', function() {
+                    const text = this.innerText;
+                    if (text.includes('Call Us') || text.includes('+91')) {
+                        window.location.href = 'tel:+919876543210';
+                    } else if (text.includes('WhatsApp')) {
+                        window.open('https://wa.me/919876543210', '_blank');
+                    } else if (text.includes('Email')) {
+                        window.location.href = 'mailto:hello@gifthaven.com';
+                    }
+                });
+            });
+            
+            // Back to Top Button Functionality
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        function showToast(message, type) {
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2';
+                document.body.appendChild(toastContainer);
+            }
+            
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-gradient-to-r from-green-500 to-emerald-500' : 'bg-gradient-to-r from-red-500 to-rose-500';
+            toast.className = `${bgColor} text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-bounce`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
