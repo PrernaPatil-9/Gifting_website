@@ -109,41 +109,56 @@ function initHeaderEvents() {
     
     // ========== NEW: Category Accordion Functionality ==========
     
-    // Function to setup category accordions (will run after dropdown is opened)
-    function setupCategoryAccordions() {
-        const categoryHeaders = document.querySelectorAll('.category-header');
+   // Function to setup category accordions with auto-close functionality
+function setupCategoryAccordions() {
+    const categoryHeaders = document.querySelectorAll('.category-header');
+    
+    // Function to close all subcategories
+    function closeAllSubCategories() {
+        const allSubcats = document.querySelectorAll('.subcategory-list');
+        const allArrows = document.querySelectorAll('.category-arrow');
         
-        categoryHeaders.forEach(header => {
-            // Remove existing listeners to avoid duplicates
-            const newHeader = header.cloneNode(true);
-            header.parentNode.replaceChild(newHeader, header);
-            
-            newHeader.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                const categoryId = this.getAttribute('data-cat');
-                const subcatList = document.getElementById(`subcat-${categoryId}`);
-                const icon = this.querySelector('.category-arrow');
-                
-                if (subcatList) {
-                    if (subcatList.classList.contains('hidden')) {
-                        subcatList.classList.remove('hidden');
-                        if (icon) {
-                            icon.classList.remove('fa-chevron-down');
-                            icon.classList.add('fa-chevron-up');
-                        }
-                    } else {
-                        subcatList.classList.add('hidden');
-                        if (icon) {
-                            icon.classList.remove('fa-chevron-up');
-                            icon.classList.add('fa-chevron-down');
-                        }
-                    }
-                }
-            });
+        allSubcats.forEach(subcat => {
+            subcat.classList.add('hidden');
+        });
+        
+        allArrows.forEach(arrow => {
+            arrow.classList.remove('fa-chevron-up');
+            arrow.classList.add('fa-chevron-down');
         });
     }
+    
+    categoryHeaders.forEach(header => {
+        // Remove existing listeners to avoid duplicates
+        const newHeader = header.cloneNode(true);
+        header.parentNode.replaceChild(newHeader, header);
+        
+        newHeader.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const categoryId = this.getAttribute('data-cat');
+            const currentSubcatList = document.getElementById(`subcat-${categoryId}`);
+            const currentIcon = this.querySelector('.category-arrow');
+            
+            // Check if current category is open
+            const isCurrentlyOpen = currentSubcatList && !currentSubcatList.classList.contains('hidden');
+            
+            // Close all categories first
+            closeAllSubCategories();
+            
+            // If the clicked category was NOT open, open it
+            if (!isCurrentlyOpen && currentSubcatList) {
+                currentSubcatList.classList.remove('hidden');
+                if (currentIcon) {
+                    currentIcon.classList.remove('fa-chevron-down');
+                    currentIcon.classList.add('fa-chevron-up');
+                }
+            }
+            // If it was open, we already closed it above, so it stays closed
+        });
+    });
+}
     
     // Set up category accordions when dropdown becomes visible
     const productsDropdownElement = document.getElementById('products-dropdown');
